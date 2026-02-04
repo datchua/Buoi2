@@ -1,11 +1,11 @@
 let posts = [];
 let originalPosts = [];
 
-fetch("http://localhost:3000/posts")
+fetch("https://raw.githubusercontent.com/datchua/Buoi2/main/db.json")
   .then(res => res.json())
   .then(data => {
-    posts = data;
-    originalPosts = [...data];
+    posts = data.posts;
+    originalPosts = [...posts];
     renderTable(posts);
   })
   .catch(err => console.error("Lỗi fetch:", err));
