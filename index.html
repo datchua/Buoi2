@@ -2,12 +2,25 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <title>Quản lý Posts</title>
+  <title>Posts & Comments Manager</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .deleted {
+      text-decoration: line-through;
+      color: gray;
+    }
+  </style>
 </head>
 <body class="p-4">
 
-  <h2 class="mb-3">📋 Bảng quản lý Posts</h2>
+  <h2 class="mb-3">📋 Quản lý Posts</h2>
+
+  <!-- Form thêm post -->
+  <div class="mb-3">
+    <input id="titleInput" class="form-control mb-2" placeholder="Tiêu đề post">
+    <input id="viewsInput" type="number" class="form-control mb-2" placeholder="Views">
+    <button class="btn btn-success" onclick="addPost()">Thêm Post</button>
+  </div>
 
   <!-- Tìm kiếm -->
   <input
@@ -18,7 +31,7 @@
     onchange="searchByTitle()"
   >
 
-  <!-- Nút sắp xếp -->
+  <!-- Sắp xếp -->
   <div class="mb-3">
     <button class="btn btn-primary me-2" onclick="sortTitleAsc()">Title A → Z</button>
     <button class="btn btn-secondary me-2" onclick="sortTitleDesc()">Title Z → A</button>
@@ -26,16 +39,41 @@
     <button class="btn btn-danger" onclick="sortViewsDesc()">Views ↓</button>
   </div>
 
-  <!-- Bảng Bootstrap -->
+  <!-- Bảng Posts -->
   <table class="table table-bordered table-hover">
     <thead class="table-dark">
       <tr>
         <th>ID</th>
         <th>Title</th>
         <th>Views</th>
+        <th>Hành động</th>
       </tr>
     </thead>
     <tbody id="postTable"></tbody>
+  </table>
+
+  <hr>
+
+  <h3>💬 Quản lý Comments</h3>
+
+  <!-- Form thêm comment -->
+  <div class="mb-3">
+    <input id="commentText" class="form-control mb-2" placeholder="Nội dung comment">
+    <input id="commentPostId" class="form-control mb-2" placeholder="Post ID">
+    <button class="btn btn-success" onclick="addComment()">Thêm Comment</button>
+  </div>
+
+  <!-- Bảng Comments -->
+  <table class="table table-bordered table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Text</th>
+        <th>Post ID</th>
+        <th>Hành động</th>
+      </tr>
+    </thead>
+    <tbody id="commentTable"></tbody>
   </table>
 
   <script src="script.js"></script>
